@@ -1,0 +1,129 @@
+{
+  "categories": [
+    {
+      "id": "head",
+      "label": "Head Unit",
+      "icon": "◈",
+      "parts": [
+        {
+          "id": "head-command",
+          "name": "Command Type",
+          "description": "Standard commander visor with dual-antenna array",
+          "color": "#4a90d9"
+        },
+        {
+          "id": "head-sniper",
+          "name": "Sniper Type",
+          "description": "Long-range targeting mono-eye with sensor dome",
+          "color": "#d94a4a"
+        },
+        {
+          "id": "head-berserker",
+          "name": "Berserker Type",
+          "description": "V-fin assault variant with reinforced faceplate",
+          "color": "#d9a84a"
+        }
+      ]
+    },
+    {
+      "id": "torso",
+      "label": "Torso Frame",
+      "icon": "◆",
+      "parts": [
+        {
+          "id": "torso-standard",
+          "name": "Standard Frame",
+          "description": "Balanced armor distribution with central cockpit",
+          "color": "#4a90d9"
+        },
+        {
+          "id": "torso-heavy",
+          "name": "Heavy Frame",
+          "description": "Reinforced plating with integrated shield generators",
+          "color": "#d94a4a"
+        },
+        {
+          "id": "torso-stealth",
+          "name": "Stealth Frame",
+          "description": "Low-profile chassis with radar-absorbent coating",
+          "color": "#7a4ad9"
+        }
+      ]
+    },
+    {
+      "id": "arms",
+      "label": "Arm Units",
+      "icon": "◇",
+      "parts": [
+        {
+          "id": "arms-balanced",
+          "name": "Balanced Arms",
+          "description": "Multi-purpose manipulators with standard hardpoints",
+          "color": "#4a90d9"
+        },
+        {
+          "id": "arms-cannon",
+          "name": "Cannon Arms",
+          "description": "Heavy ordnance integration with recoil dampeners",
+          "color": "#d94a4a"
+        },
+        {
+          "id": "arms-blade",
+          "name": "Blade Arms",
+          "description": "Close-combat optimized with beam-edge emitters",
+          "color": "#4ad98a"
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "label": "Leg Units",
+      "icon": "▽",
+      "parts": [
+        {
+          "id": "legs-bipedal",
+          "name": "Bipedal Type",
+          "description": "Standard humanoid legs with thruster-assisted jump",
+          "color": "#4a90d9"
+        },
+        {
+          "id": "legs-tank",
+          "name": "Tank Treads",
+          "description": "Heavy tracked platform for maximum ground stability",
+          "color": "#d94a4a"
+        },
+        {
+          "id": "legs-hover",
+          "name": "Hover Type",
+          "description": "Anti-gravity repulsor units for terrain independence",
+          "color": "#4ad9d9"
+        }
+      ]
+    },
+    {
+      "id": "backpack",
+      "label": "Backpack",
+      "icon": "△",
+      "parts": [
+        {
+          "id": "backpack-flight",
+          "name": "Flight Pack",
+          "description": "Dual-thruster wing binders for atmospheric flight",
+          "color": "#4a90d9"
+        },
+        {
+          "id": "backpack-artillery",
+          "name": "Artillery Pack",
+          "description": "Over-shoulder cannons with integrated ammo feed",
+          "color": "#d94a4a"
+        },
+        {
+          "id": "backpack-stealth",
+          "name": "Stealth Pack",
+          "description": "ECM suite with Minovsky particle dispersal",
+          "color": "#7a4ad9"
+        }
+      ]
+    }
+  ]
+}
