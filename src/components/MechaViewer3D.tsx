@@ -16,7 +16,7 @@ const SVG_REGISTRY: Record<
       layer: "solid" | "blueprint";
       colors?: PartColors;
       className?: string;
-    } & React.RefAttributes<SVGSVGElement>
+    } & React.RefAttributes<any>
   >
 > = {
   head: HeadSVG,
@@ -45,6 +45,7 @@ interface MechaViewer3DProps {
   hudContainerRef: React.RefObject<HTMLDivElement | null>;
   isSchematicView: boolean;
   isAnimating: boolean;
+  onPartClick: (category: string) => void;
 }
 
 export default function MechaViewer3D({
@@ -55,6 +56,7 @@ export default function MechaViewer3D({
   hudContainerRef,
   isSchematicView,
   isAnimating,
+  onPartClick,
 }: MechaViewer3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mechaWrapperRef = useRef<HTMLDivElement>(null);
@@ -65,12 +67,12 @@ export default function MechaViewer3D({
     // Spring physics animation setup
     const xTo = gsap.quickTo(mechaWrapperRef.current, "rotationY", {
       ease: "power3",
-      duration: 0.6,
+      duration: 0.8,
     });
     
     const yTo = gsap.quickTo(mechaWrapperRef.current, "rotationX", {
       ease: "power3",
-      duration: 0.6,
+      duration: 0.8,
     });
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -88,9 +90,9 @@ export default function MechaViewer3D({
       const x = (clientX / innerWidth) * 2 - 1;
       const y = (clientY / innerHeight) * 2 - 1;
       
-      // Apply max rotation angles (15 degrees)
-      xTo(x * 20); // Mouse X drives Y rotation
-      yTo(-y * 10); // Mouse Y drives X rotation (inverted)
+      // Apply max rotation angles (35 degrees for deep parallax)
+      xTo(x * 35); // Mouse X drives Y rotation
+      yTo(-y * 15); // Mouse Y drives X rotation (inverted)
     };
 
     const handleMouseLeave = () => {
@@ -138,8 +140,12 @@ export default function MechaViewer3D({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 1.02 }}
                   transition={{ duration: 0.25, ease: "easeOut" }}
-                  className="absolute inset-0 drop-shadow-2xl"
-                  style={{ transform: `translateZ(${zDepth}px)` }}
+                  className="absolute inset-0 drop-shadow-2xl cursor-pointer pointer-events-auto"
+                  style={{ 
+                    transform: `translateZ(${zDepth}px)`,
+                    transformStyle: "preserve-3d" 
+                  }}
+                  onClick={() => onPartClick(category)}
                 >
                   <SvgComponent variant={partId} layer="solid" colors={colors} />
                 </motion.div>
@@ -163,13 +169,17 @@ export default function MechaViewer3D({
             const zDepth = Z_DEPTHS[category];
             
             return (
-              <div 
+              <motion.div 
                 key={`blueprint-${category}-${partId}`} 
-                className="absolute inset-0"
-                style={{ transform: `translateZ(${zDepth}px)` }}
+                className="absolute inset-0 cursor-pointer"
+                style={{ 
+                  transform: `translateZ(${zDepth}px)`,
+                  transformStyle: "preserve-3d"
+                }}
+                onClick={() => onPartClick(category)}
               >
                 <SvgComponent variant={partId} layer="blueprint" colors={colors} />
-              </div>
+              </motion.div>
             );
           })}
         </div>

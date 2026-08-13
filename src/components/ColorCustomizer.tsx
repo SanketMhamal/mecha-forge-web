@@ -8,6 +8,8 @@ interface ColorCustomizerProps {
   currentBuild: Record<string, string>;
   partColors: Record<string, PartColors>;
   onUpdateColor: (category: string, type: keyof PartColors, color: string) => void;
+  activeCategory: string;
+  onSelectCategory: (category: string) => void;
   disabled?: boolean;
 }
 
@@ -23,10 +25,10 @@ export default function ColorCustomizer({
   currentBuild,
   partColors,
   onUpdateColor,
+  activeCategory,
+  onSelectCategory,
   disabled = false,
 }: ColorCustomizerProps) {
-  const [activeCategory, setActiveCategory] = useState("head");
-
   const colors = partColors[activeCategory] || { primary: "#fff", secondary: "#aaa", accent: "#555" };
 
   return (
@@ -38,7 +40,7 @@ export default function ColorCustomizer({
       <div className="flex gap-2">
         <select
           value={activeCategory}
-          onChange={(e) => setActiveCategory(e.target.value)}
+          onChange={(e) => onSelectCategory(e.target.value)}
           className="bg-[#0f172a] text-cyan-400 border border-cyan-800/50 rounded-sm text-xs font-mono p-1 flex-1 outline-none"
         >
           {mechaData.categories.map((cat) => (

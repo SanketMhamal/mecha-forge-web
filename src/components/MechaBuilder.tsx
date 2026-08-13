@@ -19,6 +19,7 @@ const DEFAULT_BUILD: Record<string, string> = {
 export default function MechaBuilder() {
   const [currentBuild, setCurrentBuild] = useState(DEFAULT_BUILD);
   const [partColors, setPartColors] = useState<Record<string, PartColors>>({});
+  const [activeColorCategory, setActiveColorCategory] = useState("head");
 
   // Initialize colors on first mount
   useEffect(() => {
@@ -176,6 +177,7 @@ export default function MechaBuilder() {
                 hudContainerRef={hudContainerRef}
                 isSchematicView={isSchematicView}
                 isAnimating={isAnimating}
+                onPartClick={(cat) => setActiveColorCategory(cat)}
               />
             )}
           </div>
@@ -226,6 +228,8 @@ export default function MechaBuilder() {
               currentBuild={currentBuild}
               partColors={partColors}
               onUpdateColor={handleUpdateColor}
+              activeCategory={activeColorCategory}
+              onSelectCategory={setActiveColorCategory}
               disabled={isSchematicView || isAnimating}
             />
           </div>
