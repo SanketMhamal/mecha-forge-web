@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Orbitron, Share_Tech_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -16,13 +16,16 @@ const shareTechMono = Share_Tech_Mono({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  themeColor: "#0a0e17",
+};
+
 export const metadata: Metadata = {
   title: "MECHA FORGE — Variable Frame Assembly System",
   description:
     "Build your own Mecha with the Variable Frame Assembly System. Select parts, customize your loadout, and visualize your creation in a stunning schematic blueprint view.",
   keywords: ["mecha", "builder", "gundam", "assembly", "schematic"],
   authors: [{ name: "sanketmhamal" }],
-  themeColor: "#0a0e17",
 };
 
 export default function RootLayout({

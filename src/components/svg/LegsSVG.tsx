@@ -122,7 +122,7 @@ const LegsTankSolid = () => (
     <circle cx="609" cy="805" r="12" fill="#666" stroke="#444" strokeWidth="2" />
     <circle cx="549" cy="905" r="12" fill="#666" stroke="#444" strokeWidth="2" />
     <circle cx="609" cy="905" r="12" fill="#666" stroke="#444" strokeWidth="2" />
-    <path d="M526" y="830" width="108" d="M526 830 L630 826 L630 875 L526 880 Z" fill="#992020" stroke="#661515" strokeWidth="1" />
+    <path d="M526 830 L630 826 L630 875 L526 880 Z" fill="#992020" stroke="#661515" strokeWidth="1" />
   </g>
 );
 
