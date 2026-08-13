@@ -27,7 +27,7 @@ export default function ColorCustomizer({
     setActiveColorCategory: onSelectCategory,
     handleUpdateColor: onUpdateColor,
   } = useMecha();
-  const colors = partColors[activeCategory] || { primary: "#fff", secondary: "#aaa", accent: "#555" };
+  const colors = partColors[activeCategory] || { primary: "#ffffff", secondary: "#aaaaaa", accent: "#555555" };
 
   return (
     <div className={`p-4 border-t border-cyan-900/30 flex flex-col gap-4 ${disabled ? 'opacity-40 pointer-events-none' : ''}`}>

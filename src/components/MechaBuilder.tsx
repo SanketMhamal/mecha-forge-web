@@ -2,7 +2,7 @@
 import React, { useState, useCallback, useEffect } from "react";
 import PartSelector from "./PartSelector";
 import ColorCustomizer from "./ColorCustomizer";
-import MechaViewerWebGL from "./MechaViewerWebGL";
+import MechaScene from "./mecha3d/MechaScene";
 import { useMecha } from "@/context/MechaContext";
 
 export default function MechaBuilder() {
@@ -72,11 +72,9 @@ export default function MechaBuilder() {
             }}
           />
 
-          {/* WebGL Viewer Component (receives pointer events for tracking) */}
-          <div className="pointer-events-auto w-full flex items-center justify-center">
-            {Object.keys(partColors).length > 0 && (
-              <MechaViewerWebGL />
-            )}
+          {/* 3D Viewer — real lit geometry, orbit + click-to-paint */}
+          <div className="pointer-events-auto absolute inset-0">
+            {Object.keys(partColors).length > 0 && <MechaScene />}
           </div>
 
           {/* Decorative corner brackets on viewer */}
