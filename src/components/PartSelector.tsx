@@ -2,18 +2,16 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import mechaData from "@/data/mechaData.json";
+import { useMecha } from "@/context/MechaContext";
 
 interface PartSelectorProps {
-  currentBuild: Record<string, string>;
-  onSelectPart: (category: string, partId: string) => void;
   disabled?: boolean;
 }
 
 export default function PartSelector({
-  currentBuild,
-  onSelectPart,
   disabled = false,
 }: PartSelectorProps) {
+  const { currentBuild, handleSelectPart } = useMecha();
   const [activeCategory, setActiveCategory] = useState(
     mechaData.categories[0].id
   );
@@ -71,7 +69,7 @@ export default function PartSelector({
               return (
                 <button
                   key={part.id}
-                  onClick={() => onSelectPart(activeCategory, part.id)}
+                  onClick={() => handleSelectPart(activeCategory, part.id)}
                   disabled={disabled}
                   className={`
                     w-full text-left p-3 rounded transition-all duration-200 group

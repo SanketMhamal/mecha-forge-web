@@ -1,5 +1,10 @@
 import MechaBuilder from "@/components/MechaBuilder";
+import { MechaProvider } from "@/context/MechaContext";
 
 export default function Home() {
-  return <MechaBuilder />;
+  return (
+    <MechaProvider>
+      <MechaBuilder />
+    </MechaProvider>
+  );
 }

@@ -4,12 +4,9 @@ import React, { useState } from "react";
 import { PartColors } from "@/types";
 import mechaData from "@/data/mechaData.json";
 
+import { useMecha } from "@/context/MechaContext";
+
 interface ColorCustomizerProps {
-  currentBuild: Record<string, string>;
-  partColors: Record<string, PartColors>;
-  onUpdateColor: (category: string, type: keyof PartColors, color: string) => void;
-  activeCategory: string;
-  onSelectCategory: (category: string) => void;
   disabled?: boolean;
 }
 
@@ -22,13 +19,14 @@ const PRESET_PALETTES = [
 ];
 
 export default function ColorCustomizer({
-  currentBuild,
-  partColors,
-  onUpdateColor,
-  activeCategory,
-  onSelectCategory,
   disabled = false,
 }: ColorCustomizerProps) {
+  const {
+    partColors,
+    activeColorCategory: activeCategory,
+    setActiveColorCategory: onSelectCategory,
+    handleUpdateColor: onUpdateColor,
+  } = useMecha();
   const colors = partColors[activeCategory] || { primary: "#fff", secondary: "#aaa", accent: "#555" };
 
   return (

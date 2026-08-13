@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as THREE from "three";
 import { HeadSVG, TorsoSVG, ArmsSVG, LegsSVG, BackpackSVG } from "./svg";
 import { PartColors } from "@/types";
+import { useMecha } from "@/context/MechaContext";
 
 const SVG_REGISTRY: Record<string, React.FC<any>> = {
   head: HeadSVG,
@@ -109,17 +110,9 @@ function SvgPlane({ category, side, z, variant, colors, onPartClick }: SvgPlaneP
   );
 }
 
-interface MechaViewerWebGLProps {
-  currentBuild: Record<string, string>;
-  partColors: Record<string, PartColors>;
-  onPartClick: (category: string) => void;
-}
-
-export default function MechaViewerWebGL({
-  currentBuild,
-  partColors,
-  onPartClick,
-}: MechaViewerWebGLProps) {
+export default function MechaViewerWebGL() {
+  const { currentBuild, partColors, setActiveColorCategory } = useMecha();
+  
   return (
     <div className="w-full max-w-[800px] aspect-square relative cursor-move">
       <Canvas camera={{ position: [0, 0, 15], fov: 45 }}>
@@ -141,7 +134,7 @@ export default function MechaViewerWebGL({
                 z={z}
                 variant={variant}
                 colors={colors}
-                onPartClick={onPartClick}
+                onPartClick={setActiveColorCategory}
               />
             );
           })}

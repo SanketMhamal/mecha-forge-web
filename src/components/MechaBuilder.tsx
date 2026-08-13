@@ -3,72 +3,16 @@ import React, { useState, useCallback, useEffect } from "react";
 import PartSelector from "./PartSelector";
 import ColorCustomizer from "./ColorCustomizer";
 import MechaViewerWebGL from "./MechaViewerWebGL";
-import mechaData from "@/data/mechaData.json";
-import { PartColors } from "@/types";
-
-/* Default loadout */
-const DEFAULT_BUILD: Record<string, string> = {
-  head: "head-command",
-  torso: "torso-standard",
-  arms: "arms-balanced",
-  legs: "legs-bipedal",
-  backpack: "backpack-flight",
-};
+import { useMecha } from "@/context/MechaContext";
 
 export default function MechaBuilder() {
-  const [currentBuild, setCurrentBuild] = useState(DEFAULT_BUILD);
-  const [partColors, setPartColors] = useState<Record<string, PartColors>>({});
-  const [activeColorCategory, setActiveColorCategory] = useState("head");
-
-  // Initialize colors on first mount
-  useEffect(() => {
-    const initialColors: Record<string, PartColors> = {};
-    mechaData.categories.forEach((cat) => {
-      const selectedPartId = DEFAULT_BUILD[cat.id];
-      const part = cat.parts.find((p) => p.id === selectedPartId);
-      if (part) {
-        initialColors[cat.id] = part.defaultColors;
-      }
-    });
-    setPartColors(initialColors);
-  }, []);
-
-
-  const handleSelectPart = useCallback(
-    (category: string, partId: string) => {
-      setCurrentBuild((prev) => ({ ...prev, [category]: partId }));
-
-      // Update to new part's default colors
-      const catData = mechaData.categories.find((c) => c.id === category);
-      const partData = catData?.parts.find((p) => p.id === partId);
-      if (partData) {
-        setPartColors((prev) => ({
-          ...prev,
-          [category]: partData.defaultColors,
-        }));
-      }
-    },
-    []
-  );
-
-  const handleUpdateColor = useCallback(
-    (category: string, type: keyof PartColors, color: string) => {
-      setPartColors((prev) => ({
-        ...prev,
-        [category]: {
-          ...prev[category],
-          [type]: color,
-        },
-      }));
-    },
-    []
-  );
-
-
-
-  const allPartsSelected = Object.keys(DEFAULT_BUILD).every(
-    (key) => currentBuild[key]
-  );
+  const {
+    currentBuild,
+    partColors,
+    activeColorCategory,
+    setActiveColorCategory,
+    allPartsSelected,
+  } = useMecha();
 
   return (
     <div className="min-h-screen bg-[#0a0e17] flex flex-col relative overflow-hidden">
@@ -131,11 +75,7 @@ export default function MechaBuilder() {
           {/* WebGL Viewer Component (receives pointer events for tracking) */}
           <div className="pointer-events-auto w-full flex items-center justify-center">
             {Object.keys(partColors).length > 0 && (
-              <MechaViewerWebGL
-                currentBuild={currentBuild}
-                partColors={partColors}
-                onPartClick={(cat) => setActiveColorCategory(cat)}
-              />
+              <MechaViewerWebGL />
             )}
           </div>
 
@@ -169,21 +109,10 @@ export default function MechaBuilder() {
           
           <div className="flex-1 overflow-hidden flex flex-col">
             <div className="flex-1 overflow-y-auto">
-              <PartSelector
-                currentBuild={currentBuild}
-                onSelectPart={handleSelectPart}
-                disabled={false}
-              />
+              <PartSelector disabled={false} />
             </div>
             
-            <ColorCustomizer
-              currentBuild={currentBuild}
-              partColors={partColors}
-              onUpdateColor={handleUpdateColor}
-              activeCategory={activeColorCategory}
-              onSelectCategory={setActiveColorCategory}
-              disabled={false}
-            />
+            <ColorCustomizer disabled={false} />
           </div>
         </aside>
       </main>
