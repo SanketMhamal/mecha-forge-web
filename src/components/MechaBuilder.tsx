@@ -1,33 +1,11 @@
 "use client";
-import React, { useState, useCallback } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { HeadSVG, TorsoSVG, ArmsSVG, LegsSVG, BackpackSVG } from "./svg";
+import React, { useState, useCallback, useEffect } from "react";
 import PartSelector from "./PartSelector";
-import HudOverlay from "./HudOverlay";
+import ColorCustomizer from "./ColorCustomizer";
+import MechaViewer3D from "./MechaViewer3D";
 import { useSchematicTransition } from "@/hooks/useSchematicTransition";
-
-/* ──────────────────────────────────────────────────────────
-   SVG part component registry — maps category → component
-   ────────────────────────────────────────────────────────── */
-const SVG_REGISTRY: Record<
-  string,
-  React.ForwardRefExoticComponent<
-    {
-      variant: string;
-      layer: "solid" | "blueprint";
-      className?: string;
-    } & React.RefAttributes<SVGSVGElement>
-  >
-> = {
-  head: HeadSVG,
-  torso: TorsoSVG,
-  arms: ArmsSVG,
-  legs: LegsSVG,
-  backpack: BackpackSVG,
-};
-
-/* Render order: backpack behind, then legs, torso, arms, head in front */
-const RENDER_ORDER = ["backpack", "legs", "torso", "arms", "head"];
+import mechaData from "@/data/mechaData.json";
+import { PartColors } from "@/types";
 
 /* Default loadout */
 const DEFAULT_BUILD: Record<string, string> = {
@@ -40,6 +18,20 @@ const DEFAULT_BUILD: Record<string, string> = {
 
 export default function MechaBuilder() {
   const [currentBuild, setCurrentBuild] = useState(DEFAULT_BUILD);
+  const [partColors, setPartColors] = useState<Record<string, PartColors>>({});
+
+  // Initialize colors on first mount
+  useEffect(() => {
+    const initialColors: Record<string, PartColors> = {};
+    mechaData.categories.forEach((cat) => {
+      const selectedPartId = DEFAULT_BUILD[cat.id];
+      const part = cat.parts.find((p) => p.id === selectedPartId);
+      if (part) {
+        initialColors[cat.id] = part.defaultColors;
+      }
+    });
+    setPartColors(initialColors);
+  }, []);
 
   const {
     solidContainerRef,
@@ -55,8 +47,31 @@ export default function MechaBuilder() {
     (category: string, partId: string) => {
       if (isSchematicView || isAnimating) return;
       setCurrentBuild((prev) => ({ ...prev, [category]: partId }));
+
+      // Update to new part's default colors
+      const catData = mechaData.categories.find((c) => c.id === category);
+      const partData = catData?.parts.find((p) => p.id === partId);
+      if (partData) {
+        setPartColors((prev) => ({
+          ...prev,
+          [category]: partData.defaultColors,
+        }));
+      }
     },
     [isSchematicView, isAnimating]
+  );
+
+  const handleUpdateColor = useCallback(
+    (category: string, type: keyof PartColors, color: string) => {
+      setPartColors((prev) => ({
+        ...prev,
+        [category]: {
+          ...prev[category],
+          [type]: color,
+        },
+      }));
+    },
+    []
   );
 
   const handleFinalize = useCallback(() => {
@@ -68,12 +83,14 @@ export default function MechaBuilder() {
     }
   }, [isAnimating, isSchematicView, triggerTransition, resetTransition]);
 
-  const allPartsSelected = RENDER_ORDER.every((key) => currentBuild[key]);
+  const allPartsSelected = Object.keys(DEFAULT_BUILD).every(
+    (key) => currentBuild[key]
+  );
 
   return (
-    <div className="min-h-screen bg-[#0a0e17] flex flex-col">
+    <div className="min-h-screen bg-[#0a0e17] flex flex-col relative overflow-hidden">
       {/* Header */}
-      <header className="relative z-10 border-b border-cyan-900/30 bg-[#0a0e17]/90 backdrop-blur-sm">
+      <header className="relative z-50 border-b border-cyan-900/30 bg-[#0a0e17]/90 backdrop-blur-sm pointer-events-auto">
         <div className="max-w-[1600px] mx-auto px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="font-orbitron text-lg tracking-[0.3em] text-cyan-400">
@@ -89,8 +106,12 @@ export default function MechaBuilder() {
             disabled={isAnimating || !allPartsSelected}
             className={`
               relative font-orbitron text-[11px] tracking-[0.2em] uppercase
-              px-6 py-2.5 rounded-sm transition-all duration-300
-              ${isAnimating || !allPartsSelected ? "opacity-40 cursor-not-allowed" : "cursor-pointer"}
+              px-6 py-2.5 rounded-sm transition-all duration-300 pointer-events-auto
+              ${
+                isAnimating || !allPartsSelected
+                  ? "opacity-40 cursor-not-allowed"
+                  : "cursor-pointer"
+              }
               ${
                 isSchematicView
                   ? "bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 shadow-[0_0_15px_rgba(255,153,0,0.15)]"
@@ -99,23 +120,21 @@ export default function MechaBuilder() {
             `}
           >
             {isAnimating ? (
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-2 relative z-10 pointer-events-none">
                 <span className="inline-block w-3 h-3 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
                 PROCESSING
               </span>
             ) : isSchematicView ? (
-              "← RETURN TO BUILDER"
+              <span className="relative z-10 pointer-events-none">← RETURN TO BUILDER</span>
             ) : (
-              "FINALIZE BUILD →"
+              <span className="relative z-10 pointer-events-none">FINALIZE BUILD →</span>
             )}
 
             {/* Glow pulse */}
             {!isAnimating && allPartsSelected && (
               <span
-                className={`absolute inset-0 rounded-sm animate-pulse ${
-                  isSchematicView
-                    ? "bg-amber-400/5"
-                    : "bg-cyan-400/5"
+                className={`absolute inset-0 rounded-sm animate-pulse pointer-events-none ${
+                  isSchematicView ? "bg-amber-400/5" : "bg-cyan-400/5"
                 }`}
               />
             )}
@@ -124,9 +143,9 @@ export default function MechaBuilder() {
       </header>
 
       {/* Main content */}
-      <main className="flex-1 flex flex-col lg:flex-row">
+      <main className="flex-1 flex flex-col lg:flex-row relative z-10">
         {/* Central Mecha Viewer */}
-        <div className="flex-1 relative flex items-center justify-center overflow-hidden">
+        <div className="flex-1 relative flex items-center justify-center overflow-hidden pointer-events-none">
           {/* Ambient background glow */}
           <div
             className="absolute inset-0 pointer-events-none"
@@ -146,79 +165,44 @@ export default function MechaBuilder() {
             }}
           />
 
-          {/* Mecha assembly container */}
-          <div className="relative w-full max-w-[600px] aspect-square">
-            {/* SOLID layer */}
-            <div ref={solidContainerRef} className="absolute inset-0">
-              <AnimatePresence mode="wait">
-                {RENDER_ORDER.map((category) => {
-                  const partId = currentBuild[category];
-                  const SvgComponent = SVG_REGISTRY[category];
-                  if (!partId || !SvgComponent) return null;
-                  return (
-                    <motion.div
-                      key={`solid-${category}-${partId}`}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 1.02 }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="absolute inset-0"
-                    >
-                      <SvgComponent variant={partId} layer="solid" />
-                    </motion.div>
-                  );
-                })}
-              </AnimatePresence>
-            </div>
-
-            {/* BLUEPRINT layer (initially hidden) */}
-            <div
-              ref={blueprintContainerRef}
-              className="absolute inset-0"
-              style={{ visibility: "hidden", opacity: 0 }}
-            >
-              {RENDER_ORDER.map((category) => {
-                const partId = currentBuild[category];
-                const SvgComponent = SVG_REGISTRY[category];
-                if (!partId || !SvgComponent) return null;
-                return (
-                  <div key={`blueprint-${category}-${partId}`} className="absolute inset-0">
-                    <SvgComponent variant={partId} layer="blueprint" />
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* HUD overlay (initially hidden) */}
-            <HudOverlay
-              ref={hudContainerRef}
-              buildConfig={currentBuild}
-            />
+          {/* 3D Viewer Component (receives pointer events for tracking) */}
+          <div className="pointer-events-auto w-full flex items-center justify-center">
+            {Object.keys(partColors).length > 0 && (
+              <MechaViewer3D
+                currentBuild={currentBuild}
+                partColors={partColors}
+                solidContainerRef={solidContainerRef}
+                blueprintContainerRef={blueprintContainerRef}
+                hudContainerRef={hudContainerRef}
+                isSchematicView={isSchematicView}
+                isAnimating={isAnimating}
+              />
+            )}
           </div>
 
           {/* Decorative corner brackets on viewer */}
-          <div className="absolute top-6 left-6 w-8 h-8 border-l border-t border-cyan-800/30" />
-          <div className="absolute top-6 right-6 w-8 h-8 border-r border-t border-cyan-800/30" />
-          <div className="absolute bottom-6 left-6 w-8 h-8 border-l border-b border-cyan-800/30" />
-          <div className="absolute bottom-6 right-6 w-8 h-8 border-r border-b border-cyan-800/30" />
+          <div className="absolute top-6 left-6 w-8 h-8 border-l border-t border-cyan-800/30 pointer-events-none" />
+          <div className="absolute top-6 right-6 w-8 h-8 border-r border-t border-cyan-800/30 pointer-events-none" />
+          <div className="absolute bottom-6 left-6 w-8 h-8 border-l border-b border-cyan-800/30 pointer-events-none" />
+          <div className="absolute bottom-6 right-6 w-8 h-8 border-r border-b border-cyan-800/30 pointer-events-none" />
 
           {/* Status indicator bottom center */}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none">
             <div className="font-mono text-[8px] text-cyan-600/40 tracking-[0.3em]">
               {isSchematicView
                 ? "◇ SCHEMATIC MODE ACTIVE"
                 : isAnimating
-                  ? "◆ PROCESSING..."
-                  : "◈ ASSEMBLY MODE"}
+                ? "◆ PROCESSING..."
+                : "◈ ASSEMBLY MODE"}
             </div>
           </div>
         </div>
 
-        {/* Sidebar – Part Selector */}
+        {/* Sidebar – Part Selector & Colors */}
         <aside
           className={`
             w-full lg:w-[340px] xl:w-[380px] border-t lg:border-t-0 lg:border-l border-cyan-900/30
-            bg-[#0b1120]/80 backdrop-blur-sm flex flex-col
+            bg-[#0b1120]/80 backdrop-blur-sm flex flex-col pointer-events-auto relative z-50
             transition-opacity duration-300
             ${isSchematicView ? "opacity-30 pointer-events-none" : ""}
           `}
@@ -228,10 +212,20 @@ export default function MechaBuilder() {
               ◇ COMPONENT SELECTION
             </div>
           </div>
-          <div className="flex-1 overflow-hidden">
-            <PartSelector
+          
+          <div className="flex-1 overflow-hidden flex flex-col">
+            <div className="flex-1 overflow-y-auto">
+              <PartSelector
+                currentBuild={currentBuild}
+                onSelectPart={handleSelectPart}
+                disabled={isSchematicView || isAnimating}
+              />
+            </div>
+            
+            <ColorCustomizer
               currentBuild={currentBuild}
-              onSelectPart={handleSelectPart}
+              partColors={partColors}
+              onUpdateColor={handleUpdateColor}
               disabled={isSchematicView || isAnimating}
             />
           </div>

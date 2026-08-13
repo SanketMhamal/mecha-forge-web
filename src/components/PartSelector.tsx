@@ -88,7 +88,7 @@ export default function PartSelector({
                       {/* Color swatch */}
                       <div
                         className="w-3 h-3 rounded-sm border border-white/10"
-                        style={{ backgroundColor: part.color }}
+                        style={{ backgroundColor: part.defaultColors?.primary || "#333" }}
                       />
                       <span
                         className={`font-orbitron text-[11px] tracking-wider ${

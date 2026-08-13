@@ -1,200 +1,190 @@
 "use client";
 import React, { forwardRef } from "react";
+import { PartColors } from "@/types";
 
 interface ArmsSVGProps {
   variant: string;
   layer: "solid" | "blueprint";
+  colors?: PartColors;
   className?: string;
 }
 
 /* ───────────────────────────────────────────────────────────
    ARMS – BALANCED
-   Standard multi-purpose manipulators
    ─────────────────────────────────────────────────────────── */
-const ArmsBalancedSolid = () => (
-  <g>
-    {/* === LEFT ARM === */}
-    {/* Shoulder pauldron */}
-    <path d="M355 440 L400 430 L410 455 L408 500 L390 515 L350 505 L340 475 Z" fill="#4478c0" stroke="#2a4a8a" strokeWidth="2" />
-    <path d="M348 460 L400 448 L398 490 L348 498 Z" fill="#5588d0" stroke="#2a4a8a" strokeWidth="1" />
-    {/* Upper arm */}
-    <path d="M370 515 L400 510 L405 580 L375 585 Z" fill="#3a6bb5" stroke="#2a4a8a" strokeWidth="1.5" />
-    {/* Elbow joint */}
-    <circle cx="387" cy="590" r="14" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    <circle cx="387" cy="590" r="7" fill="#8090a8" />
-    {/* Forearm */}
-    <path d="M372 604 L402 604 L408 670 L378 674 Z" fill="#4478c0" stroke="#2a4a8a" strokeWidth="1.5" />
-    {/* Forearm armor plate */}
-    <path d="M368 620 L395 618 L393 655 L368 658 Z" fill="#5588d0" stroke="#2a4a8a" strokeWidth="1" />
-    {/* Hand */}
-    <path d="M375 674 L405 670 L410 700 L400 710 L380 712 L370 700 Z" fill="#c0c8d8" stroke="#8090a8" strokeWidth="1.5" />
-    {/* Fingers */}
-    <rect x="378" y="710" width="6" height="14" fill="#a0a8b8" rx="2" />
-    <rect x="388" y="710" width="6" height="14" fill="#a0a8b8" rx="2" />
-    <rect x="398" y="708" width="6" height="12" fill="#a0a8b8" rx="2" />
-
-    {/* === RIGHT ARM === */}
-    {/* Shoulder pauldron */}
-    <path d="M669 440 L624 430 L614 455 L616 500 L634 515 L674 505 L684 475 Z" fill="#4478c0" stroke="#2a4a8a" strokeWidth="2" />
-    <path d="M676 460 L624 448 L626 490 L676 498 Z" fill="#5588d0" stroke="#2a4a8a" strokeWidth="1" />
-    {/* Upper arm */}
-    <path d="M654 515 L624 510 L619 580 L649 585 Z" fill="#3a6bb5" stroke="#2a4a8a" strokeWidth="1.5" />
-    {/* Elbow joint */}
-    <circle cx="637" cy="590" r="14" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    <circle cx="637" cy="590" r="7" fill="#8090a8" />
-    {/* Forearm */}
-    <path d="M652 604 L622 604 L616 670 L646 674 Z" fill="#4478c0" stroke="#2a4a8a" strokeWidth="1.5" />
-    {/* Forearm armor plate */}
-    <path d="M656 620 L629 618 L631 655 L656 658 Z" fill="#5588d0" stroke="#2a4a8a" strokeWidth="1" />
-    {/* Hand */}
-    <path d="M649 674 L619 670 L614 700 L624 710 L644 712 L654 700 Z" fill="#c0c8d8" stroke="#8090a8" strokeWidth="1.5" />
-    {/* Fingers */}
-    <rect x="640" y="710" width="6" height="14" fill="#a0a8b8" rx="2" />
-    <rect x="630" y="710" width="6" height="14" fill="#a0a8b8" rx="2" />
-    <rect x="620" y="708" width="6" height="12" fill="#a0a8b8" rx="2" />
-  </g>
-);
+const ArmsBalancedSolid = ({ colors }: { colors?: PartColors }) => {
+  const pri = colors?.primary || "#e2e8f0";
+  const sec = colors?.secondary || "#1e293b";
+  const acc = colors?.accent || "#1d4ed8";
+  
+  return (
+    <g>
+      {/* Left Arm */}
+      <g>
+        {/* Shoulder Pauldron (Primary) */}
+        <path d="M220 380 L350 380 L360 410 L340 450 L310 490 L240 490 L210 440 Z" fill={pri} stroke="#222" strokeWidth="2" />
+        <path d="M235 395 L335 395 L340 415 L320 440 L245 440 L230 420 Z" fill={sec} stroke="#222" strokeWidth="1.5" />
+        
+        {/* Shoulder Joint (Secondary) */}
+        <circle cx="340" cy="460" r="25" fill={sec} stroke="#222" strokeWidth="2" />
+        <circle cx="340" cy="460" r="12" fill={acc} />
+        
+        {/* Upper Arm (Secondary) */}
+        <path d="M315 470 L365 470 L350 540 L310 540 Z" fill={sec} stroke="#222" strokeWidth="2" />
+        
+        {/* Elbow Joint (Secondary) */}
+        <circle cx="330" cy="550" r="20" fill={sec} stroke="#222" strokeWidth="2" />
+        
+        {/* Lower Arm (Primary) */}
+        <path d="M310 550 L350 550 L365 670 L330 710 L295 670 Z" fill={pri} stroke="#222" strokeWidth="2" />
+        <path d="M320 570 L340 570 L350 650 L330 680 L310 650 Z" fill={sec} stroke="#222" strokeWidth="1" />
+        
+        {/* Wrist / Hand (Secondary) */}
+        <path d="M310 710 L350 710 L345 740 L315 740 Z" fill={sec} stroke="#222" strokeWidth="2" />
+        <path d="M315 740 L345 740 L350 780 L310 780 Z" fill="#333" stroke="#111" strokeWidth="1.5" />
+        {/* Fingers */}
+        <path d="M310 780 L320 810 L325 800 L325 780" fill="#333" stroke="#111" />
+        <path d="M325 780 L335 810 L340 800 L340 780" fill="#333" stroke="#111" />
+        <path d="M340 780 L350 810 L355 800 L350 780" fill="#333" stroke="#111" />
+      </g>
+      
+      {/* Right Arm */}
+      <g>
+        {/* Shoulder Pauldron */}
+        <path d="M804 380 L674 380 L664 410 L684 450 L714 490 L784 490 L814 440 Z" fill={pri} stroke="#222" strokeWidth="2" />
+        <path d="M789 395 L689 395 L684 415 L704 440 L779 440 L794 420 Z" fill={sec} stroke="#222" strokeWidth="1.5" />
+        <circle cx="684" cy="460" r="25" fill={sec} stroke="#222" strokeWidth="2" />
+        <circle cx="684" cy="460" r="12" fill={acc} />
+        
+        {/* Upper Arm */}
+        <path d="M709 470 L659 470 L674 540 L714 540 Z" fill={sec} stroke="#222" strokeWidth="2" />
+        <circle cx="694" cy="550" r="20" fill={sec} stroke="#222" strokeWidth="2" />
+        
+        {/* Lower Arm */}
+        <path d="M714 550 L674 550 L659 670 L694 710 L729 670 Z" fill={pri} stroke="#222" strokeWidth="2" />
+        <path d="M704 570 L684 570 L674 650 L694 680 L714 650 Z" fill={sec} stroke="#222" strokeWidth="1" />
+        
+        {/* Hand */}
+        <path d="M714 710 L674 710 L679 740 L709 740 Z" fill={sec} stroke="#222" strokeWidth="2" />
+        <path d="M709 740 L679 740 L674 780 L714 780 Z" fill="#333" stroke="#111" strokeWidth="1.5" />
+        {/* Fingers */}
+        <path d="M714 780 L704 810 L699 800 L699 780" fill="#333" stroke="#111" />
+        <path d="M699 780 L689 810 L684 800 L684 780" fill="#333" stroke="#111" />
+        <path d="M684 780 L674 810 L669 800 L674 780" fill="#333" stroke="#111" />
+      </g>
+    </g>
+  );
+};
 
 const ArmsBalancedBlueprint = () => (
   <g>
-    {/* Left arm */}
-    <path d="M355 440 L400 430 L410 455 L408 500 L390 515 L350 505 L340 475 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M370 515 L400 510 L405 580 L375 585 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="387" cy="590" r="14" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M372 604 L402 604 L408 670 L378 674 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M368 620 L395 618 L393 655 L368 658 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M375 674 L405 670 L410 700 L400 710 L380 712 L370 700 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    {/* Right arm */}
-    <path d="M669 440 L624 430 L614 455 L616 500 L634 515 L674 505 L684 475 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M654 515 L624 510 L619 580 L649 585 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="637" cy="590" r="14" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M652 604 L622 604 L616 670 L646 674 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M656 620 L629 618 L631 655 L656 658 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M649 674 L619 670 L614 700 L624 710 L644 712 L654 700 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    {/* Joint detail circles */}
-    <circle cx="387" cy="590" r="7" fill="none" stroke="#00ffff" strokeWidth="0.5" strokeDasharray="3 2" />
-    <circle cx="637" cy="590" r="7" fill="none" stroke="#00ffff" strokeWidth="0.5" strokeDasharray="3 2" />
+    <path d="M220 380 L350 380 L360 410 L340 450 L310 490 L240 490 L210 440 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <path d="M235 395 L335 395 L340 415 L320 440 L245 440 L230 420 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
+    <circle cx="340" cy="460" r="25" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M315 470 L365 470 L350 540 L310 540 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <circle cx="330" cy="550" r="20" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M310 550 L350 550 L365 670 L330 710 L295 670 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <path d="M310 710 L350 710 L345 740 L315 740 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
+    
+    <path d="M804 380 L674 380 L664 410 L684 450 L714 490 L784 490 L814 440 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <path d="M789 395 L689 395 L684 415 L704 440 L779 440 L794 420 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
+    <circle cx="684" cy="460" r="25" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M709 470 L659 470 L674 540 L714 540 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <circle cx="694" cy="550" r="20" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M714 550 L674 550 L659 670 L694 710 L729 670 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
   </g>
 );
 
 /* ───────────────────────────────────────────────────────────
    ARMS – CANNON
-   Heavy ordnance arms with integrated barrels
    ─────────────────────────────────────────────────────────── */
-const ArmsCannonSolid = () => (
-  <g>
-    {/* === LEFT ARM – CANNON === */}
-    {/* Shoulder – heavier */}
-    <path d="M345 435 L400 425 L415 455 L412 510 L395 525 L340 515 L325 480 Z" fill="#a03030" stroke="#661515" strokeWidth="2" />
-    <path d="M335 465 L400 450 L398 505 L335 512 Z" fill="#b04040" stroke="#661515" strokeWidth="1" />
-    {/* Upper arm */}
-    <path d="M365 525 L400 520 L405 585 L370 590 Z" fill="#8b2020" stroke="#661515" strokeWidth="1.5" />
-    {/* Elbow */}
-    <circle cx="385" cy="595" r="15" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    {/* Cannon barrel housing */}
-    <path d="M360 610 L410 610 L418 680 L415 730 L355 730 L352 680 Z" fill="#992020" stroke="#661515" strokeWidth="2" />
-    {/* Barrel */}
-    <rect x="370" y="730" width="12" height="40" fill="#555" stroke="#333" strokeWidth="1.5" rx="3" />
-    <rect x="390" y="730" width="12" height="40" fill="#555" stroke="#333" strokeWidth="1.5" rx="3" />
-    {/* Barrel tips */}
-    <circle cx="376" cy="770" r="5" fill="#333" stroke="#555" strokeWidth="1" />
-    <circle cx="396" cy="770" r="5" fill="#333" stroke="#555" strokeWidth="1" />
-    {/* Ammo feed */}
-    <path d="M352 640 L365 638 L365 680 L352 682 Z" fill="#cc9900" stroke="#996600" strokeWidth="1" />
-
-    {/* === RIGHT ARM – CANNON === */}
-    <path d="M679 435 L624 425 L609 455 L612 510 L629 525 L684 515 L699 480 Z" fill="#a03030" stroke="#661515" strokeWidth="2" />
-    <path d="M689 465 L624 450 L626 505 L689 512 Z" fill="#b04040" stroke="#661515" strokeWidth="1" />
-    <path d="M659 525 L624 520 L619 585 L654 590 Z" fill="#8b2020" stroke="#661515" strokeWidth="1.5" />
-    <circle cx="639" cy="595" r="15" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    <path d="M664 610 L614 610 L606 680 L609 730 L669 730 L672 680 Z" fill="#992020" stroke="#661515" strokeWidth="2" />
-    <rect x="642" y="730" width="12" height="40" fill="#555" stroke="#333" strokeWidth="1.5" rx="3" />
-    <rect x="622" y="730" width="12" height="40" fill="#555" stroke="#333" strokeWidth="1.5" rx="3" />
-    <circle cx="648" cy="770" r="5" fill="#333" stroke="#555" strokeWidth="1" />
-    <circle cx="628" cy="770" r="5" fill="#333" stroke="#555" strokeWidth="1" />
-    <path d="M672 640 L659 638 L659 680 L672 682 Z" fill="#cc9900" stroke="#996600" strokeWidth="1" />
-  </g>
-);
+const ArmsCannonSolid = ({ colors }: { colors?: PartColors }) => {
+  const pri = colors?.primary || "#b91c1c";
+  const sec = colors?.secondary || "#1e293b";
+  const acc = colors?.accent || "#ef4444";
+  
+  return (
+    <g>
+      {/* Left */}
+      <path d="M200 370 L350 370 L360 420 L320 480 L230 480 Z" fill={sec} stroke="#222" strokeWidth="2" />
+      <circle cx="340" cy="450" r="25" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M315 470 L365 470 L350 520 L310 520 Z" fill={sec} stroke="#222" />
+      <path d="M290 520 L370 520 L380 650 L340 700 L280 650 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      {/* Cannon Barrels */}
+      <rect x="295" y="700" width="15" height="60" fill={sec} stroke="#222" strokeWidth="1.5" />
+      <rect x="330" y="700" width="15" height="60" fill={sec} stroke="#222" strokeWidth="1.5" />
+      <rect x="290" y="750" width="25" height="10" fill={acc} stroke="#222" strokeWidth="1.5" />
+      <rect x="325" y="750" width="25" height="10" fill={acc} stroke="#222" strokeWidth="1.5" />
+      
+      {/* Right */}
+      <path d="M824 370 L674 370 L664 420 L704 480 L794 480 Z" fill={sec} stroke="#222" strokeWidth="2" />
+      <circle cx="684" cy="450" r="25" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M709 470 L659 470 L674 520 L714 520 Z" fill={sec} stroke="#222" />
+      <path d="M734 520 L654 520 L644 650 L684 700 L744 650 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      {/* Cannon Barrels */}
+      <rect x="714" y="700" width="15" height="60" fill={sec} stroke="#222" strokeWidth="1.5" />
+      <rect x="679" y="700" width="15" height="60" fill={sec} stroke="#222" strokeWidth="1.5" />
+      <rect x="709" y="750" width="25" height="10" fill={acc} stroke="#222" strokeWidth="1.5" />
+      <rect x="674" y="750" width="25" height="10" fill={acc} stroke="#222" strokeWidth="1.5" />
+    </g>
+  );
+};
 
 const ArmsCannonBlueprint = () => (
   <g>
-    {/* Left cannon arm */}
-    <path d="M345 435 L400 425 L415 455 L412 510 L395 525 L340 515 L325 480 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M365 525 L400 520 L405 585 L370 590 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="385" cy="595" r="15" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M360 610 L410 610 L418 680 L415 730 L355 730 L352 680 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M370 730 L382 730 L382 770 L370 770 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M390 730 L402 730 L402 770 L390 770 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <circle cx="376" cy="770" r="5" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <circle cx="396" cy="770" r="5" fill="none" stroke="#00ffff" strokeWidth="1" />
-    {/* Right cannon arm */}
-    <path d="M679 435 L624 425 L609 455 L612 510 L629 525 L684 515 L699 480 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M659 525 L624 520 L619 585 L654 590 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="639" cy="595" r="15" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M664 610 L614 610 L606 680 L609 730 L669 730 L672 680 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M642 730 L654 730 L654 770 L642 770 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M622 730 L634 730 L634 770 L622 770 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <circle cx="648" cy="770" r="5" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <circle cx="628" cy="770" r="5" fill="none" stroke="#00ffff" strokeWidth="1" />
+    <path d="M200 370 L350 370 L360 420 L320 480 L230 480 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M290 520 L370 520 L380 650 L340 700 L280 650 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <rect x="295" y="700" width="15" height="60" fill="none" stroke="#00ffff" strokeWidth="1" />
+    <rect x="330" y="700" width="15" height="60" fill="none" stroke="#00ffff" strokeWidth="1" />
+    
+    <path d="M824 370 L674 370 L664 420 L704 480 L794 480 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M734 520 L654 520 L644 650 L684 700 L744 650 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <rect x="714" y="700" width="15" height="60" fill="none" stroke="#00ffff" strokeWidth="1" />
+    <rect x="679" y="700" width="15" height="60" fill="none" stroke="#00ffff" strokeWidth="1" />
   </g>
 );
 
 /* ───────────────────────────────────────────────────────────
    ARMS – BLADE
-   Close-combat arms with beam-edge emitters
    ─────────────────────────────────────────────────────────── */
-const ArmsBladeSolid = () => (
-  <g>
-    {/* === LEFT ARM – BLADE === */}
-    {/* Shoulder – sleek */}
-    <path d="M358 440 L400 432 L412 458 L410 502 L392 516 L352 508 L342 478 Z" fill="#1a8a5a" stroke="#0d5535" strokeWidth="2" />
-    {/* Upper arm */}
-    <path d="M372 516 L400 512 L404 578 L376 582 Z" fill="#15704a" stroke="#0d5535" strokeWidth="1.5" />
-    {/* Elbow */}
-    <circle cx="388" cy="588" r="12" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    {/* Forearm – blade housing */}
-    <path d="M374 600 L402 600 L408 665 L380 668 Z" fill="#1a8a5a" stroke="#0d5535" strokeWidth="1.5" />
-    {/* Blade emitter */}
-    <path d="M365 665 L395 662 L400 680 L390 685 L370 685 Z" fill="#333" stroke="#555" strokeWidth="1" />
-    {/* Energy blade */}
-    <path d="M372 685 L388 685 L385 780 L375 780 Z" fill="#4ad98a" stroke="#2ab06a" strokeWidth="1" opacity="0.9" />
-    <path d="M375 690 L385 690 L383 770 L377 770 Z" fill="#88ffbb" opacity="0.5" />
-
-    {/* === RIGHT ARM – BLADE === */}
-    <path d="M666 440 L624 432 L612 458 L614 502 L632 516 L672 508 L682 478 Z" fill="#1a8a5a" stroke="#0d5535" strokeWidth="2" />
-    <path d="M652 516 L624 512 L620 578 L648 582 Z" fill="#15704a" stroke="#0d5535" strokeWidth="1.5" />
-    <circle cx="636" cy="588" r="12" fill="#c0c8d8" stroke="#8090a8" strokeWidth="2" />
-    <path d="M650 600 L622 600 L616 665 L644 668 Z" fill="#1a8a5a" stroke="#0d5535" strokeWidth="1.5" />
-    <path d="M659 665 L629 662 L624 680 L634 685 L654 685 Z" fill="#333" stroke="#555" strokeWidth="1" />
-    <path d="M652 685 L636 685 L639 780 L649 780 Z" fill="#4ad98a" stroke="#2ab06a" strokeWidth="1" opacity="0.9" />
-    <path d="M649 690 L639 690 L641 770 L647 770 Z" fill="#88ffbb" opacity="0.5" />
-  </g>
-);
+const ArmsBladeSolid = ({ colors }: { colors?: PartColors }) => {
+  const pri = colors?.primary || "#047857";
+  const sec = colors?.secondary || "#064e3b";
+  const acc = colors?.accent || "#34d399";
+  
+  return (
+    <g>
+      {/* Left */}
+      <path d="M240 390 L340 390 L330 460 L260 450 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M310 450 L350 450 L340 540 L310 520 Z" fill={sec} stroke="#222" />
+      <path d="M290 520 L340 520 L350 630 L320 670 L280 630 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M280 600 L240 600 L220 720 L270 650 Z" fill={acc} stroke="#222" strokeWidth="1.5" />
+      <path d="M300 670 L340 670 L330 720 L310 720 Z" fill={sec} />
+      
+      {/* Right */}
+      <path d="M784 390 L684 390 L694 460 L764 450 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M714 450 L674 450 L684 540 L714 520 Z" fill={sec} stroke="#222" />
+      <path d="M734 520 L684 520 L674 630 L704 670 L744 630 Z" fill={pri} stroke="#222" strokeWidth="2" />
+      <path d="M744 600 L784 600 L804 720 L754 650 Z" fill={acc} stroke="#222" strokeWidth="1.5" />
+      <path d="M724 670 L684 670 L694 720 L714 720 Z" fill={sec} />
+    </g>
+  );
+};
 
 const ArmsBladeBlueprint = () => (
   <g>
-    {/* Left blade arm */}
-    <path d="M358 440 L400 432 L412 458 L410 502 L392 516 L352 508 L342 478 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M372 516 L400 512 L404 578 L376 582 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="388" cy="588" r="12" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M374 600 L402 600 L408 665 L380 668 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M365 665 L395 662 L400 680 L390 685 L370 685 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M372 685 L388 685 L385 780 L375 780 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    {/* Right blade arm */}
-    <path d="M666 440 L624 432 L612 458 L614 502 L632 516 L672 508 L682 478 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
-    <path d="M652 516 L624 512 L620 578 L648 582 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <circle cx="636" cy="588" r="12" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M650 600 L622 600 L616 665 L644 668 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    <path d="M659 665 L629 662 L624 680 L634 685 L654 685 Z" fill="none" stroke="#00ffff" strokeWidth="1" />
-    <path d="M652 685 L636 685 L639 780 L649 780 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
-    {/* Blade energy lines */}
-    <line x1="380" y1="690" x2="380" y2="775" stroke="#00ffff" strokeWidth="0.5" strokeDasharray="4 4" opacity="0.5" />
-    <line x1="644" y1="690" x2="644" y2="775" stroke="#00ffff" strokeWidth="0.5" strokeDasharray="4 4" opacity="0.5" />
+    <path d="M240 390 L340 390 L330 460 L260 450 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M290 520 L340 520 L350 630 L320 670 L280 630 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <path d="M280 600 L240 600 L220 720 L270 650 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    
+    <path d="M784 390 L684 390 L694 460 L764 450 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
+    <path d="M734 520 L684 520 L674 630 L704 670 L744 630 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
+    <path d="M744 600 L784 600 L804 720 L754 650 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
   </g>
 );
 
 /* ═══════════════════════════════════════════════════════════ */
-const solidVariants: Record<string, React.FC> = {
+const solidVariants: Record<string, React.FC<{ colors?: PartColors }>> = {
   "arms-balanced": ArmsBalancedSolid,
   "arms-cannon": ArmsCannonSolid,
   "arms-blade": ArmsBladeSolid,
@@ -206,9 +196,12 @@ const blueprintVariants: Record<string, React.FC> = {
   "arms-blade": ArmsBladeBlueprint,
 };
 
-const ArmsSVG = forwardRef<SVGSVGElement, ArmsSVGProps>(({ variant, layer, className }, ref) => {
-  const Component = layer === "solid" ? solidVariants[variant] : blueprintVariants[variant];
-  if (!Component) return null;
+const ArmsSVG = forwardRef<SVGSVGElement, ArmsSVGProps>(({ variant, layer, colors, className }, ref) => {
+  const SolidComponent = solidVariants[variant];
+  const BlueprintComponent = blueprintVariants[variant];
+  
+  if (!SolidComponent && !BlueprintComponent) return null;
+  
   return (
     <svg
       ref={ref}
@@ -217,7 +210,8 @@ const ArmsSVG = forwardRef<SVGSVGElement, ArmsSVGProps>(({ variant, layer, class
       xmlns="http://www.w3.org/2000/svg"
       style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
     >
-      <Component />
+      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} /> : null}
+      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent /> : null}
     </svg>
   );
 });
