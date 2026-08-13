@@ -7,6 +7,7 @@ interface BackpackSVGProps {
   layer: "solid" | "blueprint";
   colors?: PartColors;
   className?: string;
+  side?: "left" | "right" | "center" | "both";
 }
 
 interface BackpackPartProps {
@@ -199,48 +200,23 @@ const blueprintVariants: Record<string, React.FC<BackpackPartProps>> = {
   "backpack-stealth": BackpackStealthBlueprint,
 };
 
-const BackpackSVG = forwardRef<HTMLDivElement, BackpackSVGProps>(({ variant, layer, colors, className }, ref) => {
+const BackpackSVG = forwardRef<SVGSVGElement, BackpackSVGProps>(({ variant, layer, colors, className, side = "both" }, ref) => {
   const SolidComponent = solidVariants[variant];
   const BlueprintComponent = blueprintVariants[variant];
   
   if (!SolidComponent && !BlueprintComponent) return null;
   
   return (
-    <div
+    <svg
       ref={ref}
+      viewBox="0 0 1024 1024"
       className={className}
-      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transformStyle: "preserve-3d" }}
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
     >
-      {/* Left Wing Layer (Foregroundish depending on rotation) */}
-      <svg
-        viewBox="0 0 1024 1024"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transform: "translateZ(30px)" }}
-      >
-        {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side="left" /> : null}
-        {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side="left" /> : null}
-      </svg>
-      
-      {/* Center Layer (Deep Background) */}
-      <svg
-        viewBox="0 0 1024 1024"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transform: "translateZ(0px)" }}
-      >
-        {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side="center" /> : null}
-        {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side="center" /> : null}
-      </svg>
-
-      {/* Right Wing Layer (Even deeper background) */}
-      <svg
-        viewBox="0 0 1024 1024"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transform: "translateZ(-80px)" }}
-      >
-        {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side="right" /> : null}
-        {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side="right" /> : null}
-      </svg>
-    </div>
+      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side={side} /> : null}
+      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side={side} /> : null}
+    </svg>
   );
 });
 

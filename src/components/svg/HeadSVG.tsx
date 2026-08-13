@@ -7,13 +7,19 @@ interface HeadSVGProps {
   layer: "solid" | "blueprint";
   colors?: PartColors;
   className?: string;
+  side?: "left" | "right" | "center" | "both";
+}
+
+interface HeadPartProps {
+  colors?: PartColors;
+  side?: string;
 }
 
 /* ───────────────────────────────────────────────────────────
    HEAD – COMMAND TYPE
    Standard Gundam-style head with V-fin, faceplate, and cameras
    ─────────────────────────────────────────────────────────── */
-const HeadCommandSolid = ({ colors }: { colors?: PartColors }) => {
+const HeadCommandSolid = ({ colors }: HeadPartProps) => {
   const pri = colors?.primary || "#e2e8f0";
   const sec = colors?.secondary || "#1e293b";
   const acc = colors?.accent || "#fbbf24";
@@ -71,7 +77,7 @@ const HeadCommandSolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const HeadCommandBlueprint = () => (
+const HeadCommandBlueprint = ({ side }: HeadPartProps) => (
   <g>
     <path d="M480 380 L544 380 L550 430 L524 450 L500 450 L474 430 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
     <path d="M440 330 C440 250, 584 250, 584 330 L594 370 L564 410 L460 410 L430 370 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
@@ -95,7 +101,7 @@ const HeadCommandBlueprint = () => (
 /* ───────────────────────────────────────────────────────────
    HEAD – SNIPER TYPE
    ─────────────────────────────────────────────────────────── */
-const HeadSniperSolid = ({ colors }: { colors?: PartColors }) => {
+const HeadSniperSolid = ({ colors }: HeadPartProps) => {
   const pri = colors?.primary || "#475569";
   const sec = colors?.secondary || "#0f172a";
   const acc = colors?.accent || "#ef4444";
@@ -118,7 +124,7 @@ const HeadSniperSolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const HeadSniperBlueprint = () => (
+const HeadSniperBlueprint = ({ side }: HeadPartProps) => (
   <g>
     <path d="M450 310 C450 240, 574 240, 574 310 L584 380 L554 410 L470 410 L440 380 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
     <ellipse cx="512" cy="335" rx="45" ry="35" fill="none" stroke="#00ffff" strokeWidth="1.5" />
@@ -137,7 +143,7 @@ const HeadSniperBlueprint = () => (
 /* ───────────────────────────────────────────────────────────
    HEAD – BERSERKER TYPE
    ─────────────────────────────────────────────────────────── */
-const HeadBerserkerSolid = ({ colors }: { colors?: PartColors }) => {
+const HeadBrawlerSolid = ({ colors }: HeadPartProps) => {
   const pri = colors?.primary || "#b91c1c";
   const sec = colors?.secondary || "#1e293b";
   const acc = colors?.accent || "#f59e0b";
@@ -157,7 +163,7 @@ const HeadBerserkerSolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const HeadBerserkerBlueprint = () => (
+const HeadBrawlerBlueprint = ({ side }: HeadPartProps) => (
   <g>
     <path d="M430 330 C430 260, 594 260, 594 330 L604 380 L574 420 L450 420 L420 380 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
     <path d="M465 330 L559 330 L569 365 L560 405 L512 420 L464 405 L455 365 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
@@ -172,19 +178,19 @@ const HeadBerserkerBlueprint = () => (
 );
 
 /* ═══════════════════════════════════════════════════════════ */
-const solidVariants: Record<string, React.FC<{ colors?: PartColors }>> = {
+const solidVariants: Record<string, React.FC<HeadPartProps>> = {
   "head-command": HeadCommandSolid,
   "head-sniper": HeadSniperSolid,
-  "head-berserker": HeadBerserkerSolid,
+  "head-brawler": HeadBrawlerSolid,
 };
 
-const blueprintVariants: Record<string, React.FC> = {
+const blueprintVariants: Record<string, React.FC<HeadPartProps>> = {
   "head-command": HeadCommandBlueprint,
   "head-sniper": HeadSniperBlueprint,
-  "head-berserker": HeadBerserkerBlueprint,
+  "head-brawler": HeadBrawlerBlueprint,
 };
 
-const HeadSVG = forwardRef<SVGSVGElement, HeadSVGProps>(({ variant, layer, colors, className }, ref) => {
+const HeadSVG = forwardRef<SVGSVGElement, HeadSVGProps>(({ variant, layer, colors, className, side = "both" }, ref) => {
   const SolidComponent = solidVariants[variant];
   const BlueprintComponent = blueprintVariants[variant];
   
@@ -198,8 +204,8 @@ const HeadSVG = forwardRef<SVGSVGElement, HeadSVGProps>(({ variant, layer, color
       xmlns="http://www.w3.org/2000/svg"
       style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
     >
-      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} /> : null}
-      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent /> : null}
+      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side={side} /> : null}
+      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side={side} /> : null}
     </svg>
   );
 });

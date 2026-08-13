@@ -7,6 +7,7 @@ interface ArmsSVGProps {
   layer: "solid" | "blueprint";
   colors?: PartColors;
   className?: string;
+  side?: "left" | "right" | "both";
 }
 
 interface ArmsPartProps {
@@ -217,38 +218,23 @@ const blueprintVariants: Record<string, React.FC<ArmsPartProps>> = {
   "arms-blade": ArmsBladeBlueprint,
 };
 
-const ArmsSVG = forwardRef<HTMLDivElement, ArmsSVGProps>(({ variant, layer, colors, className }, ref) => {
+const ArmsSVG = forwardRef<SVGSVGElement, ArmsSVGProps>(({ variant, layer, colors, className, side = "both" }, ref) => {
   const SolidComponent = solidVariants[variant];
   const BlueprintComponent = blueprintVariants[variant];
   
   if (!SolidComponent && !BlueprintComponent) return null;
   
   return (
-    <div
+    <svg
       ref={ref}
+      viewBox="0 0 1024 1024"
       className={className}
-      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transformStyle: "preserve-3d" }}
+      xmlns="http://www.w3.org/2000/svg"
+      style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
     >
-      {/* Left Arm Layer (Foreground) */}
-      <svg
-        viewBox="0 0 1024 1024"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transform: "translateZ(80px)" }}
-      >
-        {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side="left" /> : null}
-        {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side="left" /> : null}
-      </svg>
-      
-      {/* Right Arm Layer (Background) */}
-      <svg
-        viewBox="0 0 1024 1024"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", transform: "translateZ(-60px)" }}
-      >
-        {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side="right" /> : null}
-        {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side="right" /> : null}
-      </svg>
-    </div>
+      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side={side} /> : null}
+      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side={side} /> : null}
+    </svg>
   );
 });
 

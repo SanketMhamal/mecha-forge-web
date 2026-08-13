@@ -2,8 +2,7 @@
 import React, { useState, useCallback, useEffect } from "react";
 import PartSelector from "./PartSelector";
 import ColorCustomizer from "./ColorCustomizer";
-import MechaViewer3D from "./MechaViewer3D";
-import { useSchematicTransition } from "@/hooks/useSchematicTransition";
+import MechaViewerWebGL from "./MechaViewerWebGL";
 import mechaData from "@/data/mechaData.json";
 import { PartColors } from "@/types";
 
@@ -34,19 +33,9 @@ export default function MechaBuilder() {
     setPartColors(initialColors);
   }, []);
 
-  const {
-    solidContainerRef,
-    blueprintContainerRef,
-    hudContainerRef,
-    triggerTransition,
-    resetTransition,
-    isAnimating,
-    isSchematicView,
-  } = useSchematicTransition();
 
   const handleSelectPart = useCallback(
     (category: string, partId: string) => {
-      if (isSchematicView || isAnimating) return;
       setCurrentBuild((prev) => ({ ...prev, [category]: partId }));
 
       // Update to new part's default colors
@@ -59,7 +48,7 @@ export default function MechaBuilder() {
         }));
       }
     },
-    [isSchematicView, isAnimating]
+    []
   );
 
   const handleUpdateColor = useCallback(
@@ -75,14 +64,7 @@ export default function MechaBuilder() {
     []
   );
 
-  const handleFinalize = useCallback(() => {
-    if (isAnimating) return;
-    if (isSchematicView) {
-      resetTransition();
-    } else {
-      triggerTransition();
-    }
-  }, [isAnimating, isSchematicView, triggerTransition, resetTransition]);
+
 
   const allPartsSelected = Object.keys(DEFAULT_BUILD).every(
     (key) => currentBuild[key]
@@ -103,40 +85,20 @@ export default function MechaBuilder() {
           </div>
 
           <button
-            onClick={handleFinalize}
-            disabled={isAnimating || !allPartsSelected}
+            disabled={!allPartsSelected}
             className={`
               relative font-orbitron text-[11px] tracking-[0.2em] uppercase
               px-6 py-2.5 rounded-sm transition-all duration-300 pointer-events-auto
-              ${
-                isAnimating || !allPartsSelected
-                  ? "opacity-40 cursor-not-allowed"
-                  : "cursor-pointer"
-              }
-              ${
-                isSchematicView
-                  ? "bg-amber-500/15 border border-amber-500/40 text-amber-300 hover:bg-amber-500/25 shadow-[0_0_15px_rgba(255,153,0,0.15)]"
-                  : "bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-500/25 shadow-[0_0_15px_rgba(0,255,255,0.15)]"
-              }
+              bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 shadow-[0_0_15px_rgba(0,255,255,0.15)]
+              ${!allPartsSelected ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:bg-cyan-500/25"}
             `}
           >
-            {isAnimating ? (
-              <span className="flex items-center gap-2 relative z-10 pointer-events-none">
-                <span className="inline-block w-3 h-3 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
-                PROCESSING
-              </span>
-            ) : isSchematicView ? (
-              <span className="relative z-10 pointer-events-none">← RETURN TO BUILDER</span>
-            ) : (
-              <span className="relative z-10 pointer-events-none">FINALIZE BUILD →</span>
-            )}
+            <span className="relative z-10 pointer-events-none">READY FOR DEPLOYMENT</span>
 
             {/* Glow pulse */}
-            {!isAnimating && allPartsSelected && (
+            {allPartsSelected && (
               <span
-                className={`absolute inset-0 rounded-sm animate-pulse pointer-events-none ${
-                  isSchematicView ? "bg-amber-400/5" : "bg-cyan-400/5"
-                }`}
+                className="absolute inset-0 rounded-sm animate-pulse pointer-events-none bg-cyan-400/5"
               />
             )}
           </button>
@@ -166,17 +128,12 @@ export default function MechaBuilder() {
             }}
           />
 
-          {/* 3D Viewer Component (receives pointer events for tracking) */}
+          {/* WebGL Viewer Component (receives pointer events for tracking) */}
           <div className="pointer-events-auto w-full flex items-center justify-center">
             {Object.keys(partColors).length > 0 && (
-              <MechaViewer3D
+              <MechaViewerWebGL
                 currentBuild={currentBuild}
                 partColors={partColors}
-                solidContainerRef={solidContainerRef}
-                blueprintContainerRef={blueprintContainerRef}
-                hudContainerRef={hudContainerRef}
-                isSchematicView={isSchematicView}
-                isAnimating={isAnimating}
                 onPartClick={(cat) => setActiveColorCategory(cat)}
               />
             )}
@@ -191,11 +148,7 @@ export default function MechaBuilder() {
           {/* Status indicator bottom center */}
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none">
             <div className="font-mono text-[8px] text-cyan-600/40 tracking-[0.3em]">
-              {isSchematicView
-                ? "◇ SCHEMATIC MODE ACTIVE"
-                : isAnimating
-                ? "◆ PROCESSING..."
-                : "◈ ASSEMBLY MODE"}
+              ◈ WEBGL ASSEMBLY MODE
             </div>
           </div>
         </div>
@@ -206,7 +159,6 @@ export default function MechaBuilder() {
             w-full lg:w-[340px] xl:w-[380px] border-t lg:border-t-0 lg:border-l border-cyan-900/30
             bg-[#0b1120]/80 backdrop-blur-sm flex flex-col pointer-events-auto relative z-50
             transition-opacity duration-300
-            ${isSchematicView ? "opacity-30 pointer-events-none" : ""}
           `}
         >
           <div className="p-3 border-b border-cyan-900/20">
@@ -220,7 +172,7 @@ export default function MechaBuilder() {
               <PartSelector
                 currentBuild={currentBuild}
                 onSelectPart={handleSelectPart}
-                disabled={isSchematicView || isAnimating}
+                disabled={false}
               />
             </div>
             
@@ -230,7 +182,7 @@ export default function MechaBuilder() {
               onUpdateColor={handleUpdateColor}
               activeCategory={activeColorCategory}
               onSelectCategory={setActiveColorCategory}
-              disabled={isSchematicView || isAnimating}
+              disabled={false}
             />
           </div>
         </aside>

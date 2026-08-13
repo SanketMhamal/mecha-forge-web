@@ -7,12 +7,18 @@ interface TorsoSVGProps {
   layer: "solid" | "blueprint";
   colors?: PartColors;
   className?: string;
+  side?: "left" | "right" | "center" | "both";
+}
+
+interface TorsoPartProps {
+  colors?: PartColors;
+  side?: string;
 }
 
 /* ───────────────────────────────────────────────────────────
    TORSO – STANDARD FRAME
    ─────────────────────────────────────────────────────────── */
-const TorsoStandardSolid = ({ colors }: { colors?: PartColors }) => {
+const TorsoStandardSolid = ({ colors }: TorsoPartProps) => {
   const pri = colors?.primary || "#1d4ed8";
   const sec = colors?.secondary || "#e2e8f0";
   const acc = colors?.accent || "#fbbf24";
@@ -60,7 +66,7 @@ const TorsoStandardSolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const TorsoStandardBlueprint = () => (
+const TorsoStandardBlueprint = ({ side }: TorsoPartProps) => (
   <g>
     <path d="M460 520 L564 520 L570 630 L564 660 L460 660 L454 630 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
     <path d="M380 430 L644 430 L660 490 L650 560 L574 570 L512 590 L450 570 L374 560 L364 490 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
@@ -79,7 +85,7 @@ const TorsoStandardBlueprint = () => (
 /* ───────────────────────────────────────────────────────────
    TORSO – HEAVY FRAME
    ─────────────────────────────────────────────────────────── */
-const TorsoHeavySolid = ({ colors }: { colors?: PartColors }) => {
+const TorsoHeavySolid = ({ colors }: TorsoPartProps) => {
   const pri = colors?.primary || "#b91c1c";
   const sec = colors?.secondary || "#475569";
   const acc = colors?.accent || "#10b981";
@@ -101,7 +107,7 @@ const TorsoHeavySolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const TorsoHeavyBlueprint = () => (
+const TorsoHeavyBlueprint = ({ side }: TorsoPartProps) => (
   <g>
     <path d="M350 420 L674 420 L694 480 L684 580 L594 610 L512 640 L430 610 L340 580 L330 480 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
     <path d="M370 435 L654 435 L664 475 L512 510 L360 475 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
@@ -117,9 +123,9 @@ const TorsoHeavyBlueprint = () => (
 );
 
 /* ───────────────────────────────────────────────────────────
-   TORSO – STEALTH FRAME
+   TORSO – AGILE FRAME
    ─────────────────────────────────────────────────────────── */
-const TorsoStealthSolid = ({ colors }: { colors?: PartColors }) => {
+const TorsoAgileSolid = ({ colors }: TorsoPartProps) => {
   const pri = colors?.primary || "#1e1b4b";
   const sec = colors?.secondary || "#312e81";
   const acc = colors?.accent || "#8b5cf6";
@@ -138,7 +144,7 @@ const TorsoStealthSolid = ({ colors }: { colors?: PartColors }) => {
   );
 };
 
-const TorsoStealthBlueprint = () => (
+const TorsoAgileBlueprint = ({ side }: TorsoPartProps) => (
   <g>
     <path d="M410 440 L614 440 L634 470 L624 530 L574 540 L512 560 L450 540 L400 530 L390 470 Z" fill="none" stroke="#00ffff" strokeWidth="2" />
     <path d="M430 450 L594 450 L614 480 L512 500 L410 480 Z" fill="none" stroke="#00ffff" strokeWidth="1.5" />
@@ -150,19 +156,19 @@ const TorsoStealthBlueprint = () => (
 );
 
 /* ═══════════════════════════════════════════════════════════ */
-const solidVariants: Record<string, React.FC<{ colors?: PartColors }>> = {
+const solidVariants: Record<string, React.FC<TorsoPartProps>> = {
   "torso-standard": TorsoStandardSolid,
   "torso-heavy": TorsoHeavySolid,
-  "torso-stealth": TorsoStealthSolid,
+  "torso-agile": TorsoAgileSolid,
 };
 
-const blueprintVariants: Record<string, React.FC> = {
+const blueprintVariants: Record<string, React.FC<TorsoPartProps>> = {
   "torso-standard": TorsoStandardBlueprint,
   "torso-heavy": TorsoHeavyBlueprint,
-  "torso-stealth": TorsoStealthBlueprint,
+  "torso-agile": TorsoAgileBlueprint,
 };
 
-const TorsoSVG = forwardRef<SVGSVGElement, TorsoSVGProps>(({ variant, layer, colors, className }, ref) => {
+const TorsoSVG = forwardRef<SVGSVGElement, TorsoSVGProps>(({ variant, layer, colors, className, side = "both" }, ref) => {
   const SolidComponent = solidVariants[variant];
   const BlueprintComponent = blueprintVariants[variant];
   
@@ -176,8 +182,8 @@ const TorsoSVG = forwardRef<SVGSVGElement, TorsoSVGProps>(({ variant, layer, col
       xmlns="http://www.w3.org/2000/svg"
       style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
     >
-      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} /> : null}
-      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent /> : null}
+      {layer === "solid" && SolidComponent ? <SolidComponent colors={colors} side={side} /> : null}
+      {layer === "blueprint" && BlueprintComponent ? <BlueprintComponent side={side} /> : null}
     </svg>
   );
 });
