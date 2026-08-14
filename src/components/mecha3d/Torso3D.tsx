@@ -5,7 +5,8 @@ import { PartColors } from "@/types";
 import { Panel, Cylinder, Glow } from "./Primitives";
 
 /**
- * Torso: chest block, cockpit, waist and pelvis with skirt armour.
+ * Torso — Gundam-style core block: trapezoidal chest with twin intake vents,
+ * a collar ring, cockpit hatch, narrow waist and a multi-piece skirt.
  * Variants: torso-standard | torso-heavy | torso-stealth
  */
 export default function Torso3D({
@@ -20,48 +21,64 @@ export default function Torso3D({
   const heavy = variant === "torso-heavy";
   const stealth = variant === "torso-stealth";
 
-  const chestW = heavy ? 2.15 : stealth ? 1.7 : 1.9;
-  const chestH = heavy ? 1.25 : 1.15;
+  const chestW = heavy ? 2.2 : stealth ? 1.72 : 1.94;
 
   return (
     <group>
-      {/* Collar / neck base */}
-      <Panel args={[0.9, 0.28, 0.7]} color={secondary} position={[0, 2.12, 0]} radius={0.06} />
+      {/* Collar ring under the neck */}
+      <Cylinder
+        radiusTop={0.26}
+        radiusBottom={0.3}
+        height={0.16}
+        color={accent}
+        position={[0, 2.06, 0.02]}
+        metalness={0.6}
+        roughness={0.4}
+      />
+      <Panel args={[0.9, 0.26, 0.66]} color={secondary} position={[0, 2.02, -0.04]} radius={0.05} />
 
       {/* Main chest */}
-      <Panel args={[chestW, chestH, 1.0]} color={primary} position={[0, 1.45, 0]} radius={0.12} />
-      {/* Upper chest bevel */}
-      <Panel args={[chestW * 0.82, 0.3, 1.02]} color={primary} position={[0, 1.92, 0.02]} radius={0.06} />
+      <Panel args={[chestW, 1.0, 0.98]} color={primary} position={[0, 1.5, 0]} radius={0.12} />
+      {/* Trapezoid shoulder bevels — angled panels widen the top toward the shoulders */}
+      <Panel args={[0.5, 0.9, 0.9]} color={primary} position={[chestW / 2 - 0.02, 1.62, 0]} rotation={[0, 0, -0.32]} radius={0.08} />
+      <Panel args={[0.5, 0.9, 0.9]} color={primary} position={[-(chestW / 2 - 0.02), 1.62, 0]} rotation={[0, 0, 0.32]} radius={0.08} />
 
-      {/* Shoulder collar mounts */}
-      <Panel args={[0.34, 0.5, 0.7]} color={secondary} position={[chestW / 2 + 0.02, 1.6, 0]} radius={0.06} />
-      <Panel args={[0.34, 0.5, 0.7]} color={secondary} position={[-(chestW / 2 + 0.02), 1.6, 0]} radius={0.06} />
+      {/* Twin chest intake vents (iconic angled trapezoids) */}
+      <Panel args={[0.44, 0.5, 0.16]} color={accent} position={[0.44, 1.52, 0.44]} rotation={[0.12, 0.2, 0.24]} radius={0.03} />
+      <Panel args={[0.44, 0.5, 0.16]} color={accent} position={[-0.44, 1.52, 0.44]} rotation={[0.12, -0.2, -0.24]} radius={0.03} />
+      {/* vent slats */}
+      {[-0.12, 0, 0.12].map((dy) => (
+        <React.Fragment key={dy}>
+          <Panel args={[0.4, 0.03, 0.04]} color="#0a0e16" position={[0.44, 1.52 + dy, 0.53]} rotation={[0, 0.2, 0.24]} radius={0.005} />
+          <Panel args={[0.4, 0.03, 0.04]} color="#0a0e16" position={[-0.44, 1.52 + dy, 0.53]} rotation={[0, -0.2, -0.24]} radius={0.005} />
+        </React.Fragment>
+      ))}
 
-      {/* Chest intake vents */}
-      <Panel args={[0.4, 0.34, 0.12]} color={accent} position={[0.5, 1.5, 0.48]} rotation={[0, 0, 0.15]} radius={0.02} />
-      <Panel args={[0.4, 0.34, 0.12]} color={accent} position={[-0.5, 1.5, 0.48]} rotation={[0, 0, -0.15]} radius={0.02} />
+      {/* Central cockpit hatch */}
+      <Panel args={[0.42, 0.6, 0.16]} color={secondary} position={[0, 1.46, 0.5]} radius={0.03} />
+      <Panel args={[0.28, 0.4, 0.1]} color={accent} position={[0, 1.5, 0.58]} radius={0.02} />
+      <Glow args={[0.14, 0.14, 0.05]} color={accent} position={[0, 1.5, 0.64]} intensity={1.1} radius={0.02} />
 
-      {/* Cockpit block */}
-      <Panel args={[0.5, 0.5, 0.16]} color={accent} position={[0, 1.42, 0.52]} radius={0.03} />
-      <Glow args={[0.18, 0.18, 0.06]} color={accent} position={[0, 1.42, 0.61]} intensity={1.1} radius={0.02} />
-
-      {/* Abdomen */}
-      <Panel args={[1.0, 0.5, 0.8]} color={secondary} position={[0, 0.75, 0]} radius={0.06} />
-      <Panel args={[0.6, 0.34, 0.06]} color={primary} position={[0, 0.75, 0.42]} radius={0.02} />
+      {/* Abdomen (narrow waist) */}
+      <Panel args={[0.92, 0.46, 0.78]} color={secondary} position={[0, 0.82, 0]} radius={0.06} />
+      <Panel args={[0.5, 0.3, 0.08]} color={primary} position={[0, 0.82, 0.42]} radius={0.02} />
+      {/* waist joint */}
+      <Cylinder radiusTop={0.2} radiusBottom={0.2} height={0.36} color={secondary} position={[0, 0.55, 0]} metalness={0.7} roughness={0.35} />
 
       {/* Pelvis */}
-      <Panel args={[1.4, 0.5, 0.85]} color={primary} position={[0, 0.28, 0]} radius={0.08} />
+      <Panel args={[1.42, 0.5, 0.86]} color={primary} position={[0, 0.28, 0]} radius={0.08} />
 
-      {/* Front skirt armour */}
-      <Panel args={[0.42, 0.6, 0.18]} color={secondary} position={[0.28, -0.12, 0.42]} radius={0.04} />
-      <Panel args={[0.42, 0.6, 0.18]} color={secondary} position={[-0.28, -0.12, 0.42]} radius={0.04} />
-      {/* Crotch guard */}
-      <Panel args={[0.3, 0.5, 0.2]} color={accent} position={[0, -0.14, 0.4]} radius={0.03} />
-      {/* Side skirts */}
-      <Panel args={[0.18, 0.62, 0.6]} color={secondary} position={[0.68, -0.1, 0]} radius={0.04} />
-      <Panel args={[0.18, 0.62, 0.6]} color={secondary} position={[-0.68, -0.1, 0]} radius={0.04} />
-      {/* Rear skirt */}
-      <Panel args={[0.9, 0.55, 0.16]} color={secondary} position={[0, -0.12, -0.42]} radius={0.04} />
+      {/* Multi-piece skirt armour */}
+      {/* front */}
+      <Panel args={[0.44, 0.62, 0.18]} color={secondary} position={[0.28, -0.14, 0.42]} radius={0.04} />
+      <Panel args={[0.44, 0.62, 0.18]} color={secondary} position={[-0.28, -0.14, 0.42]} radius={0.04} />
+      {/* crotch guard (V-shaped centerpiece) */}
+      <Panel args={[0.3, 0.5, 0.2]} color={accent} position={[0, -0.16, 0.4]} radius={0.03} />
+      {/* side */}
+      <Panel args={[0.18, 0.64, 0.62]} color={secondary} position={[0.69, -0.12, 0]} radius={0.04} />
+      <Panel args={[0.18, 0.64, 0.62]} color={secondary} position={[-0.69, -0.12, 0]} radius={0.04} />
+      {/* rear */}
+      <Panel args={[0.92, 0.58, 0.16]} color={secondary} position={[0, -0.14, -0.42]} radius={0.04} />
 
       {variant === "torso-heavy" && <HeavyExtras primary={primary} secondary={secondary} accent={accent} />}
       {variant === "torso-stealth" && <StealthExtras secondary={secondary} accent={accent} />}
@@ -81,19 +98,17 @@ function HeavyExtras({
 }) {
   return (
     <>
-      {/* central reactor */}
       <Cylinder
         radiusTop={0.22}
         radiusBottom={0.22}
         height={0.14}
         color={secondary}
-        position={[0, 1.55, 0.5]}
+        position={[0, 1.14, 0.46]}
         rotation={[Math.PI / 2, 0, 0]}
       />
-      <Glow args={[0.16, 0.16, 0.16]} color={accent} position={[0, 1.55, 0.6]} intensity={1.8} radius={0.06} />
-      {/* extra chest plating */}
-      <Panel args={[0.5, 0.7, 0.3]} color={primary} position={[0.95, 1.5, 0.3]} rotation={[0, -0.3, 0]} radius={0.05} />
-      <Panel args={[0.5, 0.7, 0.3]} color={primary} position={[-0.95, 1.5, 0.3]} rotation={[0, 0.3, 0]} radius={0.05} />
+      <Glow args={[0.16, 0.16, 0.16]} color={accent} position={[0, 1.14, 0.56]} intensity={1.8} radius={0.06} />
+      <Panel args={[0.5, 0.75, 0.32]} color={primary} position={[1.05, 1.55, 0.28]} rotation={[0, -0.3, 0]} radius={0.05} />
+      <Panel args={[0.5, 0.75, 0.32]} color={primary} position={[-1.05, 1.55, 0.28]} rotation={[0, 0.3, 0]} radius={0.05} />
     </>
   );
 }
@@ -102,10 +117,9 @@ function HeavyExtras({
 function StealthExtras({ secondary, accent }: { secondary: string; accent: string }) {
   return (
     <>
-      <Panel args={[0.7, 0.5, 0.14]} color={secondary} position={[0, 1.7, 0.5]} rotation={[0.35, 0, 0]} radius={0.02} />
-      <Glow args={[0.44, 0.03, 0.04]} color={accent} position={[0, 1.62, 0.6]} intensity={1.4} radius={0.01} />
-      <Glow args={[0.03, 0.4, 0.04]} color={accent} position={[0.62, 1.45, 0.5]} intensity={1.2} radius={0.01} />
-      <Glow args={[0.03, 0.4, 0.04]} color={accent} position={[-0.62, 1.45, 0.5]} intensity={1.2} radius={0.01} />
+      <Panel args={[0.7, 0.5, 0.14]} color={secondary} position={[0, 1.78, 0.46]} rotation={[0.35, 0, 0]} radius={0.02} />
+      <Glow args={[0.03, 0.4, 0.04]} color={accent} position={[0.64, 1.5, 0.48]} intensity={1.2} radius={0.01} />
+      <Glow args={[0.03, 0.4, 0.04]} color={accent} position={[-0.64, 1.5, 0.48]} intensity={1.2} radius={0.01} />
     </>
   );
 }

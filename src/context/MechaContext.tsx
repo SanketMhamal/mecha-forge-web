@@ -20,6 +20,10 @@ interface MechaContextType {
   handleSelectPart: (category: string, partId: string) => void;
   handleUpdateColor: (category: string, type: keyof PartColors, color: string) => void;
   allPartsSelected: boolean;
+  pose: string;
+  setPose: (pose: string) => void;
+  attackSignal: number;
+  triggerAttack: () => void;
 }
 
 const MechaContext = createContext<MechaContextType | undefined>(undefined);
@@ -28,6 +32,9 @@ export function MechaProvider({ children }: { children: ReactNode }) {
   const [currentBuild, setCurrentBuild] = useState(DEFAULT_BUILD);
   const [partColors, setPartColors] = useState<Record<string, PartColors>>({});
   const [activeColorCategory, setActiveColorCategory] = useState("head");
+  const [pose, setPose] = useState("idle");
+  const [attackSignal, setAttackSignal] = useState(0);
+  const triggerAttack = useCallback(() => setAttackSignal((n) => n + 1), []);
 
   // Initialize colors on first mount
   useEffect(() => {
@@ -84,6 +91,10 @@ export function MechaProvider({ children }: { children: ReactNode }) {
     handleSelectPart,
     handleUpdateColor,
     allPartsSelected,
+    pose,
+    setPose,
+    attackSignal,
+    triggerAttack,
   };
 
   return <MechaContext.Provider value={value}>{children}</MechaContext.Provider>;
