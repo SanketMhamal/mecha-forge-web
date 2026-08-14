@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import PartSelector from "./PartSelector";
 import ColorCustomizer from "./ColorCustomizer";
 import MechaScene from "./mecha3d/MechaScene";
@@ -8,6 +9,7 @@ import DeploymentOverlay from "./DeploymentOverlay";
 import { useMecha } from "@/context/MechaContext";
 import { useBuilderMotion } from "@/hooks/useBuilderMotion";
 import { POSE_ORDER } from "./mecha3d/poses";
+import { saveLoadout } from "@/game/loadout";
 
 export default function MechaBuilder() {
   const {
@@ -20,6 +22,7 @@ export default function MechaBuilder() {
     triggerAttack,
   } = useMecha();
 
+  const router = useRouter();
   const [deployed, setDeployed] = useState(false);
 
   const handleDeploy = () => {
@@ -30,6 +33,11 @@ export default function MechaBuilder() {
   const handleReturn = () => {
     setDeployed(false);
     setPose("idle");
+  };
+
+  const handleEnterArena = () => {
+    saveLoadout({ build: currentBuild, colors: partColors });
+    router.push("/arena");
   };
 
   // Anime.js-driven UI motion. Scanline sweeps whenever the build or paint
@@ -55,6 +63,16 @@ export default function MechaBuilder() {
             </div>
           </div>
 
+          <div className="flex items-center gap-2">
+          <button
+            onClick={handleEnterArena}
+            className="font-orbitron text-[11px] tracking-[0.2em] uppercase px-4 py-2.5 rounded-sm
+              pointer-events-auto cursor-pointer transition-all duration-300
+              bg-amber-500/10 border border-amber-500/40 text-amber-300 hover:bg-amber-500/20
+              shadow-[0_0_12px_rgba(245,158,11,0.12)]"
+          >
+            ◈ Arena ▸
+          </button>
           <button
             data-anim="deploy"
             onClick={handleDeploy}
@@ -75,6 +93,7 @@ export default function MechaBuilder() {
               />
             )}
           </button>
+          </div>
         </div>
       </header>
 
@@ -208,7 +227,9 @@ export default function MechaBuilder() {
         </aside>
       </main>
 
-      {deployed && <DeploymentOverlay onClose={handleReturn} />}
+      {deployed && (
+        <DeploymentOverlay onClose={handleReturn} onEnterArena={handleEnterArena} />
+      )}
     </div>
   );
 }

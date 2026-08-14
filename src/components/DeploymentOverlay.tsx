@@ -9,7 +9,13 @@ import mechaData from "@/data/mechaData.json";
  * Full-screen "deployment" sequence shown when the pilot commits the build.
  * Entrance is choreographed with an anime.js timeline (flash → panel → rows).
  */
-export default function DeploymentOverlay({ onClose }: { onClose: () => void }) {
+export default function DeploymentOverlay({
+  onClose,
+  onEnterArena,
+}: {
+  onClose: () => void;
+  onEnterArena?: () => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
 
   const { currentBuild, partColors } = useMecha();
@@ -121,7 +127,7 @@ export default function DeploymentOverlay({ onClose }: { onClose: () => void }) 
             })}
           </div>
 
-          <div data-d="foot" className="mt-6 flex justify-center">
+          <div data-d="foot" className="mt-6 flex items-center justify-center gap-3">
             <button
               onClick={handleClose}
               className="font-orbitron text-[11px] tracking-[0.2em] uppercase px-6 py-2.5 rounded-sm
@@ -130,6 +136,16 @@ export default function DeploymentOverlay({ onClose }: { onClose: () => void }) 
             >
               ◂ Return to Hangar
             </button>
+            {onEnterArena && (
+              <button
+                onClick={onEnterArena}
+                className="font-orbitron text-[11px] tracking-[0.2em] uppercase px-6 py-2.5 rounded-sm
+                  bg-amber-500/15 border border-amber-500/50 text-amber-200 cursor-pointer
+                  hover:bg-amber-500/25 transition-all shadow-[0_0_15px_rgba(245,158,11,0.15)]"
+              >
+                Enter Arena ▸
+              </button>
+            )}
           </div>
         </div>
       </div>
