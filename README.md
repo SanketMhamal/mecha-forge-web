@@ -1,4 +1,4 @@
-# ◈ MECHA FORGE — Variable Frame Assembly System
+#  MECHA FORGE - Variable Frame Assembly System
 
 A full-stack interactive mecha builder and combat simulator built with Next.js, React Three Fiber, and Babylon.js. Design your own mecha unit from modular parts, customize its color scheme, preview it in a real-time 3D viewport with poses and attack animations, then deploy it into a live arena combat game.
 
@@ -21,7 +21,7 @@ A full-stack interactive mecha builder and combat simulator built with Next.js, 
 
 ## Features
 
-### 🔧 Mecha Builder (Forge)
+### Mecha Builder (Forge)
 
 - **Modular Part Selection** — Pick from 3 variants across 5 component categories:
   | Category | Variants |
@@ -56,15 +56,15 @@ A full-stack interactive mecha builder and combat simulator built with Next.js, 
   - **Cannon Arms** → Fire (beam shot)
   - **Blade Arms** → Slash (saber sweep)
 
-- **Deployment Sequence** — When all parts are selected, the "READY FOR DEPLOYMENT" button activates. Clicking it triggers an anime.js choreographed cinematic overlay showing the full build manifest, unit designation, and color swatches with options to return to the hangar or enter the arena.
+- **Deployment Sequence** - When all parts are selected, the "READY FOR DEPLOYMENT" button activates. Clicking it triggers an anime.js choreographed cinematic overlay showing the full build manifest, unit designation, and color swatches with options to return to the hangar or enter the arena.
 
-- **Animated Background FX** — The builder viewport features counter-rotating tech rings, rising data particles, a slow scan sweep, and a faint drifting grid — all animated with anime.js.
+- **Animated Background FX** - The builder viewport features counter-rotating tech rings, rising data particles, a slow scan sweep, and a faint drifting grid — all animated with anime.js.
 
-- **HUD Scanline** — A glowing cyan scanline sweeps the viewport whenever you change parts or paint targets, giving visual feedback for every interaction.
+- **HUD Scanline** - A glowing cyan scanline sweeps the viewport whenever you change parts or paint targets, giving visual feedback for every interaction.
 
 ---
 
-### ⚔️ Arena Combat Simulator
+### Arena Combat Simulator
 
 - **Full 3D Arena** — A Babylon.js powered combat environment with a grid floor, fog, dramatic lighting, and real-time shadows.
 
